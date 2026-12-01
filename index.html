@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Bahan Materi dan Latihan Soal Geografi Kelas XI Edulab Cabang Madiun.">
+  <title>GeoReady XI | Edulab Cabang Madiun</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f7f4;color:#183b32;font-family:Arial,sans-serif}
+    main{width:min(92vw,520px);padding:32px;background:white;border:1px solid #e2e9e3;border-radius:18px;box-shadow:0 14px 44px #153b3014;text-align:center}
+    .mark{width:44px;height:44px;margin:0 auto 18px;display:grid;place-items:center;border-radius:13px;background:#1d5a4b;color:white;font-weight:800;font-size:22px}
+    h1{font-size:21px;margin:0 0 10px}p{color:#64766d;line-height:1.6;margin:0}
+    .track{height:6px;background:#e8eee9;border-radius:99px;overflow:hidden;margin:22px 0 12px}.bar{height:100%;width:38%;background:#36836c;border-radius:99px;animation:load 1.4s ease-in-out infinite alternate}
+    @keyframes load{from{transform:translateX(-80%)}to{transform:translateX(190%)}}
+    #err{display:none;margin-top:16px;color:#9d342e;font-size:13px;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">G</div>
+    <h1>GeoReady XI</h1>
+    <p id="status">Menyiapkan bahan materi dan latihan soal Geografi Kelas XI Edulab Cabang Madiun…</p>
+    <div class="track" id="track"><div class="bar"></div></div>
+    <div id="err"></div>
+  </main>
+  <script>
+    (async function () {
+      const status = document.getElementById('status');
+      const err = document.getElementById('err');
+      const track = document.getElementById('track');
+      try {
+        if (!('DecompressionStream' in window)) {
+          throw new Error('Browser ini belum mendukung pembukaan paket terkompresi. Gunakan browser Chrome, Edge, atau Safari versi terbaru.');
+        }
+        const files = [
+          'geoready-bundle.gz.b64',
+          'geoready-bundle-02.b64',
+          'geoready-bundle-03.b64',
+          'geoready-bundle-04.b64',
+          'geoready-bundle-05.b64',
+          'geoready-bundle-06.b64',
+          'geoready-bundle-07.b64',
+          'geoready-bundle-08.b64'
+        ];
+        status.textContent = 'Memuat paket pembelajaran…';
+        const parts = await Promise.all(files.map(async (file) => {
+          const response = await fetch(file, {cache: 'no-store'});
+          if (!response.ok) throw new Error('Gagal memuat ' + file + ' (HTTP ' + response.status + ').');
+          return (await response.text()).trim();
+        }));
+        status.textContent = 'Membuka materi, bank soal, dan fitur belajar…';
+        const binary = atob(parts.join(''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        const appHtml = await new Response(stream).text();
+        if (!appHtml.includes('GeoReady') || !appHtml.includes('</html>')) {
+          throw new Error('Paket aplikasi tidak terbaca dengan benar.');
+        }
+        document.open();
+        document.write(appHtml);
+        document.close();
+      } catch (error) {
+        track.style.display = 'none';
+        err.style.display = 'block';
+        err.textContent = 'Website belum dapat dimuat: ' + (error && error.message ? error.message : String(error)) + ' Muat ulang halaman setelah memeriksa koneksi internet.';
+        status.textContent = 'Terjadi kendala saat membuka website.';
+      }
+    })();
+  </script>
+</body>
+</html>
