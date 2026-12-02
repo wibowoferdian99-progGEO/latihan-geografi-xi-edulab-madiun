@@ -184,6 +184,7 @@
   const storageKey = 'geoready-xi-photo-cases-v1';
   let answers = new Array(questions.length).fill(null);
   let current = 0;
+  let showingResult = false;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
     if (Array.isArray(saved.answers) && saved.answers.length === questions.length) answers = saved.answers;
@@ -197,6 +198,7 @@
     return answers.reduce((sum, value, index) => sum + (value !== null && questions[index].options[value].correct ? 1 : 0), 0);
   }
   function render() {
+    showingResult = false;
     const q = questions[current];
     const given = answers[current];
     $('gxi-bar').style.width = (answers.filter(x => x !== null).length / questions.length * 100) + '%';
@@ -307,6 +309,7 @@
   }
 
   function showResult() {
+    showingResult = true;
     $('gxi-bar').style.width = '100%';
     $('gxi-prev').disabled = true;
     $('gxi-next').disabled = false;
@@ -347,16 +350,21 @@
   overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
   $('gxi-prev').addEventListener('click', () => { if (current > 0) { current--; save(); render(); } });
   $('gxi-next').addEventListener('click', () => {
-    if (answers.every(x => x !== null)) {
+    if (showingResult) {
       answers = new Array(questions.length).fill(null);
       current = 0;
       save();
       render();
-    } else if (answers[current] !== null) {
-      const next = current + 1;
-      current = next < questions.length ? next : questions.findIndex(x => x === null);
-      save();
-      render();
+      return;
+    }
+    if (answers[current] !== null) {
+      if (current === questions.length - 1) {
+        showResult();
+      } else {
+        current++;
+        save();
+        render();
+      }
     }
   });
 
