@@ -29,5 +29,5 @@ Foto di bawah ditampilkan tanpa perubahan pada modul soal tambahan. Kredit, taut
 | Orangutan di Taman Nasional Tanjung Puting | PEDROVSA99 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Orangut%C3%A1n_Indonesia.jpg |
 | Hutan hujan tropis di Jawa Barat | RED | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tropical_rain_forest.jpg |
 | Hutan mangrove di Benoa, Bali | CEphoto, Uwe Aranas | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia-Mangrove-forest-01.jpg |
-| Lahan sawah di Jawa | Thomas Fuhrmann | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Java_-_Indonesia.jpg |
+| Terasering sawah Tegallalang, Bali | TMFalkner | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rice_terraces.jpg |
 | PLTP Sokoria, Ende, Nusa Tenggara Timur | Selisik | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pembangkit_Listrik_Tenaga_Panas_Bumi_(PLTP)_di_Sokoria,_Ende,_NTT.jpg |
