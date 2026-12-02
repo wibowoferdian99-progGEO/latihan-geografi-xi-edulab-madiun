@@ -58,8 +58,12 @@
         if (!appHtml.includes('GeoReady') || !appHtml.includes('</html>')) {
           throw new Error('Paket aplikasi tidak terbaca dengan benar.');
         }
+        const caseStudyTag = '<script src="case-study-xi.js"></script>';
+        const publishedHtml = /<\\/body>/i.test(appHtml)
+          ? appHtml.replace(/<\\/body>/i, caseStudyTag + '</body>')
+          : appHtml.replace(/<\\/html>/i, caseStudyTag + '</html>');
         document.open();
-        document.write(appHtml);
+        document.write(publishedHtml);
         document.close();
       } catch (error) {
         track.style.display = 'none';
