@@ -58,7 +58,7 @@
         if (!appHtml.includes('GeoReady') || !appHtml.includes('</html>')) {
           throw new Error('Paket aplikasi tidak terbaca dengan benar.');
         }
-        const caseStudyTag = '<script src="case-study-xi.js"></script>';
+        const caseStudyTag = '<scr' + 'ipt src="case-study-xi.js"></scr' + 'ipt>';
         const lowerHtml = appHtml.toLowerCase();
         const bodyClose = lowerHtml.lastIndexOf('</body>');
         const htmlClose = lowerHtml.lastIndexOf('</html>');
