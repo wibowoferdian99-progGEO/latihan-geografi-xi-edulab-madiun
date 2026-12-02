@@ -84,7 +84,7 @@
       id: 77, topic: 'Pengelolaan Sumber Daya Alam di Indonesia', level: 'Sedang',
       case: 'Desa pesisir pada foto memiliki kawasan mangrove di sepanjang muara. Warga melihat bahwa bagian pantai yang masih memiliki vegetasi mangrove cenderung lebih terlindung dari gelombang, sementara akar mangrove juga menjadi tempat hidup berbagai organisme kecil.',
       prompt: 'Fungsi ekologis mangrove yang paling tepat untuk dipertahankan melalui rehabilitasi kawasan tersebut adalah ...',
-      photo: { file: 'Benoa Bali Indonesia-Mangrove-forest-01.jpg', author: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia-Mangrove-forest-01.jpg', desc: 'Hutan mangrove di Benoa, Bali.' },
+      photo: { file: 'Benoa Bali Indonesia-Mangrove-forest-01.jpg', author: 'Photo by CEphoto, Uwe Aranas', license: 'CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia-Mangrove-forest-01.jpg', desc: 'Hutan mangrove di Benoa, Bali.' },
       options: [
         { text: 'Mempercepat abrasi pantai dan mengurangi tempat berlindung biota muda.', why: 'Mangrove yang sehat justru membantu mengurangi energi gelombang dan menyediakan habitat bagi biota.' },
         { text: 'Menghilangkan seluruh sedimen dari muara sehingga pantai tidak mengalami perubahan.', why: 'Mangrove dapat menangkap sedimen, tetapi tidak menghilangkan seluruh proses sedimentasi alamiah.' },
@@ -95,9 +95,9 @@
     },
     {
       id: 78, topic: 'Ketahanan Pangan, Industri, dan Energi', level: 'Sedang',
-      case: 'Foto memperlihatkan petani mengelola sawah di Jawa. Pada beberapa lahan miring, petani membentuk teras dan mengatur aliran air agar tanah tidak mudah hanyut. Cara ini juga membantu mempertahankan produktivitas lahan untuk musim tanam berikutnya.',
+      case: 'Foto memperlihatkan terasering sawah di Tegallalang, Bali. Pada lahan miring, petani membentuk teras dan mengatur aliran air agar tanah tidak mudah hanyut. Cara ini juga membantu mempertahankan produktivitas lahan untuk musim tanam berikutnya.',
       prompt: 'Manfaat utama penerapan terasering pada lahan pertanian miring adalah ...',
-      photo: { file: 'Rice terraces in Java - Indonesia.jpg', author: 'Thomas Fuhrmann', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Java_-_Indonesia.jpg', desc: 'Lahan pertanian padi di Jawa.' },
+      photo: { file: 'Rice terraces.jpg', author: 'TMFalkner', license: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Rice_terraces.jpg', desc: 'Terasering sawah Tegallalang, Bali.' },
       options: [
         { text: 'Memperbesar kecepatan aliran permukaan agar unsur hara cepat terbawa ke hilir.', why: 'Aliran yang semakin cepat justru memperbesar risiko erosi dan kehilangan tanah subur.' },
         { text: 'Mengurangi panjang dan kemiringan efektif lereng sehingga limpasan melambat dan erosi berkurang.', correct: true, why: 'Terasering memecah panjang lereng, memperlambat aliran air, dan membantu menahan tanah serta air di lahan.' },
