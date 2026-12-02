@@ -6,8 +6,9 @@ GeoReady XI adalah media belajar mandiri Geografi Kelas XI Semester 1. Cakupan d
 
 ## Isi pembelajaran
 
-- **70 soal pilihan ganda**, terdiri dari 63 soal sederhana dan 7 soal kompleks. Tingkat kesulitan mencakup pengenalan konsep dan studi kasus.
+- **80 soal pilihan ganda**, mempertahankan 70 soal awal dan menambahkan 10 soal studi kasus baru. Delapan soal tambahan menggunakan foto, dua menggunakan konteks naratif. Soal baru mencakup posisi maritim, kehutanan, pertambangan, konservasi flora-fauna, bioma, mangrove, pertanian, energi, dan ketahanan pangan.
 - **10 soal esai studi kasus**, dilengkapi garis besar jawaban dan rubrik evaluasi mandiri.
+- **10 soal pilihan ganda studi kasus tambahan** tersedia melalui tombol “+ 10 Studi Kasus” pada website. Foto bersumber dari Wikimedia Commons dengan lisensi Creative Commons, serta nama fotografer, lisensi, dan halaman sumber dicantumkan di dekat foto.
 - **Buku Saku Geografi**, berisi 51 kata kunci dan pasangan konsepnya.
 - **Rangkuman materi**, terdiri dari 23 subbab dalam empat bab, dengan navigasi bab, subbab, serta pencarian materi.
 - **Pendukung visual**, berupa tabel, diagram alur, garis waktu, kartu konsep, serta foto asli dengan atribusi dan tautan lisensi.
@@ -32,6 +33,7 @@ GeoReady XI adalah media belajar mandiri Geografi Kelas XI Semester 1. Cakupan d
 - `index.html`: halaman pemuat aplikasi.
 - `geoready-bundle.gz.b64` dan `geoready-bundle-02.b64` sampai `geoready-bundle-08.b64`: bagian paket aplikasi terkompresi yang dibaca oleh halaman pemuat. Jangan hapus atau ubah nama file ini.
 - `CREDITS.md`: kredit foto dan lisensi.
+- `case-study-xi.js`: modul tambahan 10 soal pilihan ganda studi kasus, termasuk 8 soal dengan foto.
 
 Paket aplikasi disusun sebagai satu halaman mandiri agar dapat diterbitkan di GitHub Pages tanpa proses build atau dependensi server.
 
