@@ -59,9 +59,11 @@
           throw new Error('Paket aplikasi tidak terbaca dengan benar.');
         }
         const caseStudyTag = '<script src="case-study-xi.js"></script>';
-        const publishedHtml = /<\\/body>/i.test(appHtml)
-          ? appHtml.replace(/<\\/body>/i, caseStudyTag + '</body>')
-          : appHtml.replace(/<\\/html>/i, caseStudyTag + '</html>');
+        const lowerHtml = appHtml.toLowerCase();
+        const bodyClose = lowerHtml.lastIndexOf('</body>');
+        const htmlClose = lowerHtml.lastIndexOf('</html>');
+        const insertAt = bodyClose >= 0 ? bodyClose : (htmlClose >= 0 ? htmlClose : appHtml.length);
+        const publishedHtml = appHtml.slice(0, insertAt) + caseStudyTag + appHtml.slice(insertAt);
         document.open();
         document.write(publishedHtml);
         document.close();
